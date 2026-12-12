@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Brew Support — Where Is My Order?</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --surface: #ffffff;
+      --border: #e4ded5;
+      --ink: #1f1a16;
+      --muted: #6c635a;
+      --brand: #4a2c18;
+      --brand-soft: #f3ebe3;
+      --accent: #b85d19;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --warn: #b54708;
+      --warn-bg: #fffaeb;
+      --ok: #067647;
+      --ok-bg: #ecfdf3;
+      --info: #175cd3;
+      --info-bg: #eff8ff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    header {
+      background: var(--brand);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+    header .sub {
+      font-size: 0.84rem;
+      color: #e6d7c9;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat-card .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-card .value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .stat-card.alert .value { color: var(--danger); }
+    .stat-card.warn .value { color: var(--warn); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+    .search-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #382011; }
+    .btn-secondary {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+    .btn-secondary:hover { background: #e8dacd; }
+    .btn-success {
+      background: var(--ok);
+      color: #fff;
+    }
+    .btn-success:hover { background: #055e39; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .chip:hover { border-color: var(--brand); }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tab {
+      background: #f0ece6;
+      color: var(--ink);
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .tab.active {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-packed { background: var(--info-bg); color: var(--info); }
+    .badge-shipped { background: var(--warn-bg); color: var(--warn); }
+    .badge-delivered { background: var(--ok-bg); color: var(--ok); }
+    .badge-returned { background: var(--danger-bg); color: var(--danger); }
+    .badge-flag { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecdca; }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fedf89; }
+    .badge-resolved { background: var(--ok-bg); color: var(--ok); }
+
+    .order-card, .ticket-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+      margin-top: 12px;
+      background: #fff;
+    }
+    .order-card.matched {
+      border: 2px solid var(--accent);
+      background: #fffcf8;
+    }
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .latest-box {
+      background: #faf8f5;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 0.85rem;
+    }
+    textarea {
+      width: 100%;
+      min-height: 82px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      resize: vertical;
+      margin-top: 6px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .empty {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 20px 0;
+      text-align: center;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Daily Brew — Internal Order &amp; Ticket Support</h1>
+      <div class="sub">SQLite indexed search &bull; Suggested replies &bull; Automated SLA &amp; multi-ticket flags</div>
+    </div>
+    <button class="btn-secondary" onclick="loadDelayedView()">View All Delayed (&gt;7d) Orders</button>
+  </header>
+
+  <div class="container">
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card"><div class="label">Total Orders</div><div class="value" id="statOrders">-</div></div>
+      <div class="stat-card"><div class="label">Open Tickets</div><div class="value" id="statOpen">-</div></div>
+      <div class="stat-card alert"><div class="label">Shipped &gt;7d Not Delivered</div><div class="value" id="statDelayed">-</div></div>
+      <div class="stat-card warn"><div class="label">Customers &gt;1 Open Ticket</div><div class="value" id="statMulti">-</div></div>
+    </div>
+
+    <div class="layout">
+      <!-- Left: Search -->
+      <section class="panel">
+        <h2>Order &amp; Customer Lookup</h2>
+        <form class="search-row" onsubmit="handleSearch(event)">
+          <input id="searchInput" type="text" placeholder="Phone (9876500011), Order ID (DB10231), or AWB (DL883201)" />
+          <button class="btn-primary" type="submit">Search</button>
+        </form>
+        <div class="chips">
+          <span class="chip" onclick="quickSearch('9876500011')">Phone: 9876500011 (Asha R)</span>
+          <span class="chip" onclick="quickSearch('DB10231')">Order: DB10231</span>
+          <span class="chip" onclick="quickSearch('BD772110')">AWB: BD772110</span>
+          <span class="chip" onclick="quickSearch('9876500033')">Phone: 9876500033 (Meera S)</span>
+        </div>
+        <div id="searchResults" class="empty">Enter a phone number, Order ID, or AWB to inspect all customer orders (newest first).</div>
+      </section>
+
+      <!-- Right: Open Tickets & Suggested Replies -->
+      <section class="panel">
+        <div class="row-between">
+          <h2>Support Ticket Queue</h2>
+          <span class="meta" id="ticketCountLabel"></span>
+        </div>
+        <div class="filter-tabs">
+          <button class="tab active" data-filter="open" onclick="setFilter('open', this)">All Open</button>
+          <button class="tab" data-filter="delayed" onclick="setFilter('delayed', this)">Flag: Delayed &gt;7d</button>
+          <button class="tab" data-filter="multi" onclick="setFilter('multi', this)">Flag: &gt;1 Open Ticket</button>
+          <button class="tab" data-filter="all" onclick="setFilter('all', this)">Include Resolved</button>
+        </div>
+        <div id="ticketList" class="empty">Loading tickets...</div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let currentFilter = 'open';
+    let cachedTickets = [];
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    async function loadStats() {
+      const res = await fetch('/api/stats');
+      const s = await res.json();
+      document.getElementById('statOrders').textContent = s.total_orders;
+      document.getElementById('statOpen').textContent = s.open_tickets;
+      document.getElementById('statDelayed').textContent = s.delayed_shipped_orders;
+      document.getElementById('statMulti').textContent = s.multi_ticket_customers;
+    }
+
+    function quickSearch(q) {
+      document.getElementById('searchInput').value = q;
+      runSearch(q);
+    }
+
+    function handleSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('searchInput').value.trim();
+      if (q) runSearch(q);
+    }
+
+    async function runSearch(q) {
+      const container = document.getElementById('searchResults');
+      container.innerHTML = '<div class="empty">Searching...</div>';
+      const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+
+      if (!data.customers.length) {
+        container.innerHTML = `<div class="empty">No orders found for "${esc(q)}" (${data.elapsed_ms} ms).</div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="meta">Found ${data.customers.length} customer(s) in <strong>${data.elapsed_ms} ms</strong> (SQLite indexed)</div>` +
+        data.customers.map(c => `
+          <div style="margin-top:14px;">
+            <div class="row-between">
+              <div>
+                <strong>${esc(c.customer_name)}</strong> &bull; <code>${esc(c.customer_phone)}</code>
+                <span class="meta">(${c.total_orders} orders, newest first)</span>
+              </div>
+              <div>
+                ${c.multi_open_tickets ? `<span class="badge badge-flag">${c.open_ticket_count} OPEN TICKETS</span>` : ''}
+                ${c.has_delayed_order ? `<span class="badge badge-warn">HAS DELAYED ORDER</span>` : ''}
+              </div>
+            </div>
+            ${c.orders.map(o => `
+              <div class="order-card ${o.matched ? 'matched' : ''}">
+                <div class="row-between">
+                  <div>
+                    <strong>${esc(o.order_id)}</strong> &mdash; ${esc(o.items)} (&#8377;${o.total})
+                  </div>
+                  <div>
+                    <span class="badge badge-${esc(o.status)}">${esc(o.status)}</span>
+                    ${o.delayed_over_7d ? `<span class="badge badge-flag">DELAYED &gt;7d (${o.age_days}d)</span>` : ''}
+                  </div>
+                </div>
+                <div class="meta">
+                  Ordered: ${esc(o.created_at.replace('T', ' '))} &bull; Pin: ${esc(o.pincode)}
+                  ${o.courier ? ` &bull; ${esc(o.courier)} (AWB: <code>${esc(o.awb)}</code>)` : ' &bull; AWB not assigned yet'}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `).join('');
+    }
+
+    async function loadDelayedView() {
+      const container = document.getElementById('searchResults');
+      container.innerHTML = '<div class="empty">Loading delayed orders...</div>';
+      const res = await fetch('/api/orders/delayed');
+      const data = await res.json();
+      container.innerHTML = `<div class="meta"><strong>${data.orders.length}</strong> orders shipped &gt;7 days ago and still not delivered:</div>` +
+        data.orders.slice(0, 40).map(o => `
+          <div class="order-card">
+            <div class="row-between">
+              <div><strong>${esc(o.order_id)}</strong> &bull; ${esc(o.customer_name)} (<code>${esc(o.customer_phone)}</code>)</div>
+              <span class="badge badge-flag">SHIPPED ${o.age_days}d AGO</span>
+            </div>
+            <div class="meta">${esc(o.items)} &bull; &#8377;${o.total} &bull; ${esc(o.courier)} (${esc(o.awb)})</div>
+            <div class="actions">
+              <button class="btn-secondary" onclick="quickSearch('${esc(o.customer_phone)}')">Inspect Customer</button>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      loadTickets();
+    }
+
+    async function loadTickets() {
+      const includeResolved = currentFilter === 'all';
+      const res = await fetch(`/api/tickets?include_resolved=${includeResolved}`);
+      const data = await res.json();
+      cachedTickets = data.tickets;
+      renderTickets();
+    }
+
+    function renderTickets() {
+      let list = cachedTickets;
+      if (currentFilter === 'delayed') {
+        list = list.filter(t => t.has_delayed_order || (t.latest_order && t.latest_order.delayed_over_7d));
+      } else if (currentFilter === 'multi') {
+        list = list.filter(t => t.multi_open_tickets);
+      }
+
+      document.getElementById('ticketCountLabel').textContent = `Showing ${list.length} ticket(s)`;
+      const container = document.getElementById('ticketList');
+      if (!list.length) {
+        container.innerHTML = '<div class="empty">No tickets match this filter.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(t => {
+        const lo = t.latest_order;
+        const replyDraft = t.status === 'resolved' && t.reply_text ? t.reply_text : t.suggested_reply;
+        return `
+          <div class="ticket-card" id="ticket-${esc(t.ticket_id)}">
+            <div class="row-between">
+              <div>
+                <strong>${esc(t.ticket_id)}</strong> &bull; ${esc(t.customer_name)} (<code>${esc(t.customer_phone)}</code>)
+                <span class="meta">via ${esc(t.channel)} &bull; ${esc(t.created_at.replace('T', ' '))}</span>
+              </div>
+              <div>
+                ${t.status === 'resolved' ? '<span class="badge badge-resolved">RESOLVED</span>' : ''}
+                ${t.multi_open_tickets ? `<span class="badge badge-flag">${t.open_ticket_count} OPEN TICKETS</span>` : ''}
+                ${lo && lo.delayed_over_7d ? `<span class="badge badge-flag">LATEST ORDER DELAYED &gt;7d</span>` : (t.has_delayed_order ? `<span class="badge badge-warn">OLDER ORDER DELAYED &gt;7d</span>` : '')}
+              </div>
+            </div>
+
+            <div style="margin-top:8px; font-size:0.93rem;">&ldquo;${esc(t.message)}&rdquo;</div>
+
+            ${lo ? `
+              <div class="latest-box">
+                <div class="row-between">
+                  <div><strong>Latest Order:</strong> ${esc(lo.order_id)} &bull; ${esc(lo.items)} (&#8377;${lo.total})</div>
+                  <span class="badge badge-${esc(lo.status)}">${esc(lo.status)}</span>
+                </div>
+                <div class="meta">
+                  Ordered ${esc(lo.created_at.replace('T', ' '))} (${lo.age_days}d ago)
+                  ${lo.courier ? ` &bull; ${esc(lo.courier)} AWB <code>${esc(lo.awb)}</code>` : ''}
+                  &bull; <a href="#" onclick="quickSearch('${esc(t.customer_phone)}'); return false;">View all ${t.all_orders_count} order(s)</a>
+                </div>
+              </div>
+            ` : '<div class="latest-box">No order history found for this phone number.</div>'}
+
+            <label class="meta" for="reply-${esc(t.ticket_id)}"><strong>Suggested reply (editable before sending):</strong></label>
+            <textarea id="reply-${esc(t.ticket_id)}">${esc(replyDraft)}</textarea>
+            <div class="actions">
+              ${t.status === 'open'
+                ? `<button class="btn-success" onclick="sendReply('${esc(t.ticket_id)}')">Send &amp; Resolve</button>`
+                : `<button class="btn-secondary" onclick="sendReply('${esc(t.ticket_id)}')">Update Sent Reply</button>`}
+              <button class="btn-secondary" onclick="resetSuggested('${esc(t.ticket_id)}')">Reset Suggestion</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetSuggested(ticketId) {
+      const t = cachedTickets.find(x => x.ticket_id === ticketId);
+      if (t) {
+        document.getElementById(`reply-${ticketId}`).value = t.suggested_reply;
+      }
+    }
+
+    async function sendReply(ticketId) {
+      const text = document.getElementById(`reply-${ticketId}`).value.trim();
+      if (!text) {
+        showToast('Reply cannot be empty.');
+        return;
+      }
+      const res = await fetch(`/api/tickets/${encodeURIComponent(ticketId)}/reply`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reply_text: text })
+      });
+      if (!res.ok) {
+        showToast('Failed to send reply.');
+        return;
+      }
+      showToast(`Reply sent and ${ticketId} marked resolved!`);
+      await Promise.all([loadStats(), loadTickets()]);
+    }
+
+    loadStats();
+    loadTickets();
+  </script>
+</body>
+</html>

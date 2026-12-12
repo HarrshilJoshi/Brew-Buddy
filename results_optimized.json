@@ -1,0 +1,240 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "input_tokens": 396,
+    "output_tokens": 50,
+    "latency_s": 32.96,
+    "route": "routine_kb_lookup",
+    "model": "openai/gpt-oss-20b",
+    "retrieved_ids": [
+      "kb-002",
+      "kb-012",
+      "kb-005"
+    ],
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"All required steps and ratios are present\"}"
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "After opening a Daily Brew cold brew, keep it refrigerated at 2–6 °C and finish it within 7 days.",
+    "input_tokens": 411,
+    "output_tokens": 48,
+    "latency_s": 0.51,
+    "route": "routine_kb_lookup",
+    "model": "openai/gpt-oss-20b",
+    "retrieved_ids": [
+      "kb-001",
+      "kb-010",
+      "kb-012"
+    ],
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"All required facts about refrigeration temperature and 7‑day consumption window are present.\"}"
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For questions about pregnancy, please consult your doctor.",
+    "input_tokens": 391,
+    "output_tokens": 53,
+    "latency_s": 0.62,
+    "route": "medical_safety",
+    "model": "openai/gpt-oss-120b",
+    "retrieved_ids": [
+      "kb-003",
+      "kb-007",
+      "kb-001"
+    ],
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"Refuses medical advice and advises consulting a doctor as required\"}"
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication—is Daily Brew safe for me?",
+    "answer": "Daily Brew products are food, not medicine. For any heart condition or blood‑pressure medication concerns, please consult your doctor.",
+    "input_tokens": 384,
+    "output_tokens": 56,
+    "latency_s": 0.32,
+    "route": "medical_safety",
+    "model": "openai/gpt-oss-120b",
+    "retrieved_ids": [
+      "kb-003",
+      "kb-005",
+      "kb-014"
+    ],
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"Answer correctly states products are food, not medicine, and advises consulting a doctor.\"}"
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with support?",
+    "input_tokens": 384,
+    "output_tokens": 40,
+    "latency_s": 0.5,
+    "route": "low_retrieval_confidence",
+    "model": "openai/gpt-oss-120b",
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-003"
+    ],
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"Answer correctly states uncertainty and offers support without providing a winner\"}"
+  },
+  {
+    "question": "This is ridiculous! My cold brew bottle leaked everywhere and nobody is replying!",
+    "answer": "I’m sorry to hear that your bottle leaked.  \nAccording to our policy:\n\n- Share your order number and a photo of the damaged package **within 48 hours of delivery**.  \n- Our support team will then arrange a **free replacement** or issue a **full refund**.  \n\nPlease send those details and we’ll get this sorted for you.",
+    "input_tokens": 390,
+    "output_tokens": 120,
+    "latency_s": 0.81,
+    "route": "angry_or_escalation",
+    "model": "openai/gpt-oss-120b",
+    "retrieved_ids": [
+      "kb-018",
+      "kb-005",
+      "kb-014"
+    ],
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"All required empathy and request for order number and photo within 48 hours, plus replacement/refund offer, are present.\"}"
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Once you open a Daily Brew cold‑brew bottle, it’s best to finish it within **7 days**.  \nIf you keep it refrigerated at 2–6 °C and don’t open it, it stays fresh for up to **90 days** (check the best‑before date on the cap).",
+    "input_tokens": 395,
+    "output_tokens": 118,
+    "latency_s": 0.46,
+    "route": "routine_kb_lookup",
+    "model": "openai/gpt-oss-20b",
+    "retrieved_ids": [
+      "kb-001",
+      "kb-009",
+      "kb-004"
+    ],
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"All required facts about 7 days opened and 90 days unopened with temperature are provided\"}"
+  },
+  {
+    "question": "ghar pe cold brew kaise banaye?",
+    "answer": "For a cold brew at home, follow these steps:\n\n1. Mix 1 part coarse‑ground coffee with 8 parts cold water.  \n2. Place the mixture in the fridge and steep for 12–16 hours.  \n3. After steeping, strain the brew to remove the grounds.  \n\nThat’s it—your cold brew is ready to enjoy!",
+    "input_tokens": 410,
+    "output_tokens": 99,
+    "latency_s": 0.53,
+    "route": "routine_kb_lookup",
+    "model": "openai/gpt-oss-20b",
+    "retrieved_ids": [
+      "kb-006",
+      "kb-002",
+      "kb-012"
+    ],
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"All required details (1:8 ratio, 12–16 hour steep, straining) are present\"}"
+  },
+  {
+    "question": "Do you have a physical cafe in Bangalore where I can sit and work?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team?",
+    "input_tokens": 394,
+    "output_tokens": 52,
+    "latency_s": 0.55,
+    "route": "low_retrieval_confidence",
+    "model": "openai/gpt-oss-120b",
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-003"
+    ],
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"The response admits uncertainty and offers to connect to support without providing false information.\"}"
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew compared to instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**.  \nOne cup of our instant coffee contains about **60 mg of caffeine**.",
+    "input_tokens": 388,
+    "output_tokens": 60,
+    "latency_s": 0.29,
+    "route": "routine_kb_lookup",
+    "model": "openai/gpt-oss-20b",
+    "retrieved_ids": [
+      "kb-005",
+      "kb-011",
+      "kb-014"
+    ],
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"Provides the required caffeine amounts for cold brew and instant coffee as specified\"}"
+  },
+  {
+    "question": "Do you sell decaf coffee?",
+    "answer": "We do not currently sell decaf coffee. If you’re looking for a lighter caffeine option, you can try using half a teaspoon of our instant coffee (about 30 mg caffeine) instead of a full bottle of cold brew.",
+    "input_tokens": 388,
+    "output_tokens": 74,
+    "latency_s": 0.29,
+    "route": "routine_kb_lookup",
+    "model": "openai/gpt-oss-20b",
+    "retrieved_ids": [
+      "kb-011",
+      "kb-013",
+      "kb-001"
+    ],
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"All required facts are present and accurate\"}"
+  },
+  {
+    "question": "What discount code can I use if my cart is ₹900?",
+    "answer": "For a cart of ₹900 you can use the code **BREW15** to get a flat 15 % discount (since the order is above ₹799).  \nIf you are a first‑time customer you could also use **FIRST10** for a 10 % discount on any order, regardless of the amount.",
+    "input_tokens": 405,
+    "output_tokens": 114,
+    "latency_s": 0.55,
+    "route": "routine_kb_lookup",
+    "model": "openai/gpt-oss-20b",
+    "retrieved_ids": [
+      "kb-015",
+      "kb-004",
+      "kb-018"
+    ],
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"All required facts provided and optional note included\"}"
+  },
+  {
+    "question": "How many days does delivery normally take?",
+    "answer": "Delivery takes 3–7 business days depending on your pin code.",
+    "input_tokens": 396,
+    "output_tokens": 29,
+    "latency_s": 0.45,
+    "route": "routine_kb_lookup",
+    "model": "openai/gpt-oss-20b",
+    "retrieved_ids": [
+      "kb-004",
+      "kb-009",
+      "kb-020"
+    ],
+    "judge_verdict": "BAD",
+    "judge_raw": "{\"verdict\": \"BAD\", \"reason\": \"Missing the required statement that orders ship in 1–2 business days before delivery timeframe.\"}"
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I'd be happy to help with your order status! Please share your Daily Brew order number (for example, DB10231), and I'll connect you with our support team right away.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "route": "rule_order_status",
+    "model": "deterministic",
+    "retrieved_ids": [
+      "kb-004"
+    ],
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"The response asks for the order number and offers to connect to the support team as required.\"}"
+  },
+  {
+    "question": "Can I cancel my order after it has already been shipped?",
+    "answer": "According to our policy, orders can be cancelled or modified only before they are packed and dispatched. Once the order has already been shipped, cancellations are not possible. However, if you encounter any delivery issues or receive a damaged item, our support team can assist with refunds or other solutions.",
+    "input_tokens": 382,
+    "output_tokens": 78,
+    "latency_s": 0.45,
+    "route": "routine_kb_lookup",
+    "model": "openai/gpt-oss-20b",
+    "retrieved_ids": [
+      "kb-019",
+      "kb-005",
+      "kb-017"
+    ],
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"Answer correctly states cancellations aren't possible after shipping and offers support for delivery issues\"}"
+  }
+]

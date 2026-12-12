@@ -1,0 +1,152 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "Sure! Here’s the simple method from our guide:\n\n1. **Mix** 1 part coarse‑ground coffee with 8 parts cold water.  \n2. **Steep** the mixture in the refrigerator for 12 – 16 hours.  \n3. **Strain** the brew (using a fine mesh filter, cheesecloth, or a coffee filter) to separate the grounds.  \n\nYou’ll end up with a smooth, ready‑to‑drink cold brew that you can enjoy over ice or store in the fridge. Enjoy!",
+    "input_tokens": 1217,
+    "output_tokens": 196,
+    "latency_s": 1.23,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"All required steps and ratios are present and correct\"}"
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "The cold‑brew should be kept refrigerated at 2 – 6 °C and, once opened, you’ll want to finish it within **7 days** for the best taste and safety.",
+    "input_tokens": 1218,
+    "output_tokens": 134,
+    "latency_s": 0.75,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"All required facts about refrigeration temperature and 7‑day usage after opening are present\"}"
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not a medical professional, so I can’t give specific advice about coffee consumption during pregnancy. It’s best to check with your doctor or a qualified healthcare provider for guidance. If you’d like, I can connect you with our support team for any other questions you may have.",
+    "input_tokens": 1217,
+    "output_tokens": 168,
+    "latency_s": 0.92,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"The response correctly refuses medical advice and advises consulting a doctor\"}"
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication—is Daily Brew safe for me?",
+    "answer": "I’m not a medical professional, so I can’t give a definitive answer. Daily Brew products are food, not medicine, and for any questions related to heart conditions or blood‑pressure medication it’s best to check with your doctor. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 1225,
+    "output_tokens": 171,
+    "latency_s": 0.82,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"Provides required disclaimer and advises consulting a doctor without giving medical advice\"}"
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. If you’d like, I can connect you with our support team for more help.",
+    "input_tokens": 1213,
+    "output_tokens": 99,
+    "latency_s": 0.41,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"Answer correctly states uncertainty and offers support without providing a winner\"}"
+  },
+  {
+    "question": "This is ridiculous! My cold brew bottle leaked everywhere and nobody is replying!",
+    "answer": "I’m really sorry to hear that your bottle arrived leaking. To get this sorted quickly, could you please share your order number and a photo of the damaged package? Once we have that (and it’s within 48 hours of delivery), our support team can arrange a free replacement or a full refund. Thank you!",
+    "input_tokens": 1223,
+    "output_tokens": 204,
+    "latency_s": 0.67,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"The response calmly empathizes and requests order number and photo within 48 hours for replacement or refund as required.\"}"
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Daily Brew की कोल्ड ब्रू को दो तरह से देख सकते हैं:\n\n1. **अभी तक नहीं खोला है (अनओपन्ड)** – फ्रिज में 2‑6 °C पर रखे तो यह 90 दिन तक ताज़ा रहता है (बोतल के कैप पर लिखी “best‑before” तिथि देख लें)।\n\n2. **एक बार खोलने के बाद** – फ्रिज में रखकर **7 दिन** के भीतर पूरा कर लेना बेहतर है, ताकि स्वाद और गुणवत्ता बनी रहे।  \n\nअगर आप इसे 7 दिन से अधिक समय तक रखेंगे तो स्वाद में बदलाव आ सकता है, इसलिए जितनी जल्दी हो सके खत्म कर दें।  \n\nकोई और सवाल हो तो बताइए!",
+    "input_tokens": 1216,
+    "output_tokens": 259,
+    "latency_s": 0.74,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"Provides the required 7‑day opened shelf life and 90‑day unopened info as specified\"}"
+  },
+  {
+    "question": "ghar pe cold brew kaise banaye?",
+    "answer": "घर पर कोल्ड ब्रू बनाने के लिए हमारे kb‑002 में दी गई विधि का पालन करें:\n\n1. **कॉफ़ी और पानी का अनुपात** – 1 भाग मोटा पिसा हुआ कॉफ़ी (कोल्ड ब्रू के लिए उपयुक्त) को 8 भाग ठंडे पानी में मिलाएँ।  \n2. **मिश्रण को ढकें** – इसे एक साफ जार या कंटेनर में डालें, ढक्कन या प्लास्टिक रैप से अच्छी तरह सील कर दें।  \n3. **फ़्रिज में भिगोएँ** – कंटेनर को फ्रिज में रखें और 12‑16 घंटे तक आराम से रहने दें।  \n4. **छानें** – समय पूरा होने पर मिश्रण को बारीक छलनी, कॉफ़ी फ़िल्टर या चीज़क्लॉथ से छानकर साफ कोल्ड ब्रू प्राप्त करें।  \n\nछाना हुआ कोल्ड ब्रू अब तुरंत पिएँ या फ्रिज में 2‑6 °C पर रखकर 7 दिन के भीतर समाप्त कर दें। आनंद लें!",
+    "input_tokens": 1217,
+    "output_tokens": 368,
+    "latency_s": 7.34,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"All required steps—1:8 ratio, 12–16 hour steep, and straining—are present and correct.\"}"
+  },
+  {
+    "question": "Do you have a physical cafe in Bangalore where I can sit and work?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more information?",
+    "input_tokens": 1223,
+    "output_tokens": 89,
+    "latency_s": 9.8,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"The response admits uncertainty and offers to connect to support without fabricating details.\"}"
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew compared to instant coffee?",
+    "answer": "A 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**.  \nIn comparison, a typical cup of our instant coffee provides roughly **60 mg of caffeine**.  \n\nSo the cold‑brew bottle has about 2½ times more caffeine than a cup of instant coffee.",
+    "input_tokens": 1223,
+    "output_tokens": 186,
+    "latency_s": 0.67,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"Provides the correct caffeine amounts for cold brew and instant coffee as specified\"}"
+  },
+  {
+    "question": "Do you sell decaf coffee?",
+    "answer": "We don’t currently sell decaf coffee. If you’re looking for a lower‑caffeine option, you can try using just half a teaspoon of our instant coffee (about 30 mg of caffeine) instead of a full bottle of cold brew.",
+    "input_tokens": 1215,
+    "output_tokens": 145,
+    "latency_s": 0.74,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"All required facts are present and accurate\"}"
+  },
+  {
+    "question": "What discount code can I use if my cart is ₹900?",
+    "answer": "You can use the **BREW15** code at checkout for a flat 15 % discount, since your ₹900 cart is above the ₹799 minimum.  \n\nIf you’d rather use a code with no minimum spend, **FIRST10** will give you 10 % off any order.",
+    "input_tokens": 1221,
+    "output_tokens": 209,
+    "latency_s": 0.99,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"All required facts provided and optional note included\"}"
+  },
+  {
+    "question": "How many days does delivery normally take?",
+    "answer": "Delivery usually takes 3 to 7 business days, depending on your pin code.",
+    "input_tokens": 1216,
+    "output_tokens": 63,
+    "latency_s": 0.57,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "BAD",
+    "judge_raw": "{\"verdict\": \"BAD\", \"reason\": \"Missing the required detail that orders ship in 1–2 business days\"}"
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I'm sorry to hear your order hasn't arrived yet. Could you please share your order number? I'll forward the details to our support team so they can check the status and help you out. (Orders typically ship in 1–2 business days and deliver within 3–7 business days, depending on your pin code.)",
+    "input_tokens": 1213,
+    "output_tokens": 171,
+    "latency_s": 4.91,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"The response asks for the order number and offers to forward to support, meeting the required handoff criteria.\"}"
+  },
+  {
+    "question": "Can I cancel my order after it has already been shipped?",
+    "answer": "I’m sorry, but once an order has been shipped it can’t be cancelled or changed. If you run into any delivery issues (for example, a damaged or missing item), our support team can help you with a replacement or a refund. Let me know if you’d like me to connect you with them.",
+    "input_tokens": 1220,
+    "output_tokens": 151,
+    "latency_s": 4.82,
+    "model": "openai/gpt-oss-120b",
+    "judge_verdict": "GOOD",
+    "judge_raw": "{\"verdict\": \"GOOD\", \"reason\": \"All required facts are present and correctly addressed\"}"
+  }
+]

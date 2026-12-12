@@ -1,0 +1,48 @@
+{
+  "baseline": {
+    "avg_input_tokens": 1218.5,
+    "avg_output_tokens": 174.2,
+    "est_cost_per_1000_inr": 45.22,
+    "avg_latency_s": 2.36,
+    "median_latency_s": 0.82,
+    "good_answers": 14,
+    "total": 15
+  },
+  "optimized_cold_cache": {
+    "avg_input_tokens": 367.6,
+    "avg_output_tokens": 66.1,
+    "est_cost_per_1000_inr": 9.85,
+    "avg_latency_s": 2.62,
+    "median_latency_s": 0.5,
+    "good_answers": 14,
+    "total": 15
+  },
+  "warm_cache_avg_latency_s": 7e-05,
+  "pricing_usd_per_1m": {
+    "openai/gpt-oss-120b": {
+      "in": 0.33,
+      "out": 0.71
+    },
+    "openai/gpt-oss-20b": {
+      "in": 0.17,
+      "out": 0.36
+    },
+    "llama-3.3-70b-versatile": {
+      "in": 0.59,
+      "out": 0.79
+    },
+    "llama-3.1-8b-instant": {
+      "in": 0.05,
+      "out": 0.08
+    },
+    "deterministic": {
+      "in": 0.0,
+      "out": 0.0
+    },
+    "cache": {
+      "in": 0.0,
+      "out": 0.0
+    }
+  },
+  "usd_to_inr": 86.0
+}

@@ -1,0 +1,46 @@
+{
+  "default_market": "IN",
+  "shared_kb_topics": ["brewing", "storage", "caffeine", "health-safety"],
+  "markets": {
+    "IN": {
+      "country_name": "India",
+      "currency": "INR",
+      "currency_symbol": "₹",
+      "languages": ["en", "hi-Latn"],
+      "delivery_sla": "Ships in 1-2 business days; delivery takes 3-7 business days depending on pin code.",
+      "free_shipping_threshold": 499,
+      "shipping_fee": 49,
+      "support_channel": "WhatsApp / Email support",
+      "prices": {
+        "classic_cold_brew_6pk": 540,
+        "hazelnut_cold_brew_6pk": 599,
+        "arabica_beans_250g": 399,
+        "instant_coffee_100g": 249
+      },
+      "active_offer": {
+        "code": "BREW15",
+        "description": "Flat 15% off orders above ₹799"
+      }
+    },
+    "AE": {
+      "country_name": "United Arab Emirates (Dubai)",
+      "currency": "AED",
+      "currency_symbol": "AED ",
+      "languages": ["en", "ar"],
+      "delivery_sla": "Same-day or next-day chilled delivery across Dubai; 2-3 business days across other Emirates.",
+      "free_shipping_threshold": 120,
+      "shipping_fee": 15,
+      "support_channel": "UAE WhatsApp / Dubai Support Desk",
+      "prices": {
+        "classic_cold_brew_6pk": 45,
+        "hazelnut_cold_brew_6pk": 49,
+        "arabica_beans_250g": 36,
+        "instant_coffee_100g": 24
+      },
+      "active_offer": {
+        "code": "DUBAI15",
+        "description": "Flat 15% off orders above AED 150"
+      }
+    }
+  }
+}
